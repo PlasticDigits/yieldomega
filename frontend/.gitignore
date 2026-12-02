@@ -11,6 +11,16 @@ dist
 dist-ssr
 *.local
 
+# Raster artwork and music are materialized before Vite dev and build.
+/public/art/**/*.png
+/public/art/**/*.jpg
+/public/art/**/*.jpeg
+/public/art/**/*.webp
+/public/music/**/*.mp3
+/public/sir.png
+/public/sirdoub.png
+/.media-files.json
+
 # Local env (never commit secrets; use .env.example for documented public vars)
 .env
 .env.*.local

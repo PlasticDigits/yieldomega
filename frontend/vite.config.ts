@@ -1,4 +1,5 @@
 /// <reference types="vitest/config" />
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
@@ -141,7 +142,7 @@ function indexerDevProxy(mode: string) {
   };
 }
 
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ command, isPreview, mode }) => {
   assertProductionBuildEnv(
     { VITE_E2E_MOCK_WALLET: effectiveViteEnv(mode, "VITE_E2E_MOCK_WALLET") },
     {
@@ -149,6 +150,13 @@ export default defineConfig(({ command, mode }) => {
       allowE2EMockWallet: process.env.ANVIL_E2E === "1",
     },
   );
+
+  if (!isPreview && mode !== "test") {
+    execFileSync("python3", [fileURLToPath(new URL("../scripts/sync-frontend-media.py", import.meta.url))], {
+      stdio: "inherit",
+      timeout: 120_000,
+    });
+  }
 
   return {
     plugins: [react(), injectSocialMeta(mode)],

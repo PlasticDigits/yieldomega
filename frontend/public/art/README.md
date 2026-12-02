@@ -10,6 +10,13 @@ The layout was reorganized as part of [`docs/agent-phases.md` Phase 13 — Front
 
 ## Top-level conventions
 
+- **Local media:** Vite development and production builds restore ignored raster
+  artwork and album MP3s with [the media sync script](../../../scripts/sync-frontend-media.py).
+  Python 3.11+ and curl are required on a fresh checkout. For offline builds,
+  set `YIELDOMEGA_MEDIA_ARCHIVE` to a local copy of the pinned GitLab archive.
+  The sync preserves existing local media. Generate social batches and motion
+  concept stills locally. Keep SVGs, manifests and generation instructions in Git.
+
 - **Path stability:** treat `/art/<purpose>/<name>.<ext>` as a public ABI for the frontend. If you rename, run `rg "/art/" frontend/` and update every consumer plus this README.
 - **AGPL artwork:** new generated drops default to AGPL-3.0 alongside the rest of the repo (see [`LICENSE`](../../../LICENSE) and [`docs/licensing.md`](../../../docs/licensing.md)). Reference inputs that originate from upstream packs keep their upstream license — check `scripts/replicate-art/` history.
 - **Generation:** see [`scripts/replicate-art/`](../../../scripts/replicate-art/), [`issue45_batch.py`](../../../scripts/replicate-art/issue45_batch.py) (historic pack), [`issue57_batch.py`](../../../scripts/replicate-art/issue57_batch.py) ([issue #57](https://gitlab.com/PlasticDigits/yieldomega/-/issues/57)), [`issue60_batch.py`](../../../scripts/replicate-art/issue60_batch.py) ([issue #60](https://gitlab.com/PlasticDigits/yieldomega/-/issues/60) cursor pack), [`sniper_shark_cutouts.py`](../../../scripts/replicate-art/sniper_shark_cutouts.py) (sniper-shark `cutouts/`), [`cursor_batch.py`](../../../scripts/replicate-art/cursor_batch.py) (CSS cursor-name pack), and [`posts_batch.py`](../../../scripts/replicate-art/posts_batch.py) (numbered **`posts/`** stills for social). Issue #45 drops used `pending_manual_review/` for QA; later batches promote into `cursors/` with optional `pending_manual_review/issue*-gen/` scratch (gitignored).
@@ -161,11 +168,11 @@ Custom mouse pointers wired through CSS (`cursor: url('/art/cursors/<name>.png')
 
 ### `posts/`
 
-Numbered **social post** stills (`001.jpg` …) for X / Farcaster / Telegram — generated via [`posts_batch.py`](../../../scripts/replicate-art/posts_batch.py). Not wired into app routes by default; reference as `/art/posts/<id>.jpg`. See [`posts/README.md`](./posts/README.md) for **variety** expectations (infographic vs narrative) and how to run the script.
+Numbered **social post** stills (`001.jpg` …) for X / Farcaster / Telegram — generated locally via [`posts_batch.py`](../../../scripts/replicate-art/posts_batch.py). See [`posts/README.md`](./posts/README.md) for generation instructions.
 
 ### `post-worldbuilding-may14/`
 
-Sparse-text worldbuilding stills for the May 14 social posts. Generated via [`post_worldbuilding_may14_batch.py`](../../../scripts/replicate-art/post_worldbuilding_may14_batch.py) with one Replicate create attempt per image. Not wired into app routes by default; reference as `/art/post-worldbuilding-may14/arena-seat-gate.png` and `/art/post-worldbuilding-may14/transparent-tidepath.png`.
+Local worldbuilding stills for the May 14 social posts. Generated via [`post_worldbuilding_may14_batch.py`](../../../scripts/replicate-art/post_worldbuilding_may14_batch.py) with one Replicate create attempt per image.
 
 ### `social/`
 
